@@ -146,3 +146,32 @@ Les contributions se font par le biais de Pull Requests soumises à une revue de
 
 ## 📄 Licence
 Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
+
+---
+
+## 🔍 Recul critique & Pistes d'amélioration
+
+### Limites actuelles de l'application
+L'application fournie est volontairement minimaliste pour servir de base d'apprentissage. Cependant, pour un passage en production, plusieurs limites majeures doivent être soulevées :
+1. **Stockage volatile en mémoire** : Les tâches sont stockées dans une liste Python globale (`tasks = []`). 
+   - **Perte de données** : Tout redémarrage ou plantage du serveur entraîne la suppression complète des tâches.
+   - **Incohérence sous Cloud Run (Serverless)** : Cloud Run est conçu pour être *stateless* (sans état) et effectue du scaling automatique (y compris le *scale-to-zero*). Si plusieurs instances du conteneur tournent en parallèle ou redémarrent, chacune aura sa propre liste de tâches isolée en mémoire. Un utilisateur envoyant plusieurs requêtes successives se verra répondre par différentes instances, entraînant une incohérence majeure des données (les tâches apparaissent et disparaissent selon l'instance ciblée).
+2. **Absence d'authentification** : Les routes sont entièrement publiques. N'importe qui peut lire, créer ou polluer l'API sans restriction.
+3. **Fonctionnalités CRUD incomplètes** : L'API ne permet que la création (`POST`) et la lecture globale (`GET`). Il est impossible de mettre à jour le statut d'une tâche (passer `done` à `true`) ou de la supprimer.
+4. **Absence de Rate Limiting** : L'application est vulnérable aux abus ou attaques par déni de service (DoS) par inondation de requêtes POST.
+
+### Pistes d'amélioration proposées
+Pour rendre cette API robuste et prête pour la production :
+1. **Intégration d'une Base de Données** :
+   - *Option Serverless (Free Tier)* : Connexion à **Google Cloud Firestore** ou **MongoDB Atlas** (tiers gratuits généreux) pour persister les données de manière distribuée et partagée entre toutes les instances de conteneurs.
+   - *Option SQL* : Utilisation d'une base managée serverless (ex: Neon PostgreSQL avec tier gratuit) ou SQLite en local.
+2. **Sécurisation de l'API** :
+   - Implémentation d'une authentification basée sur des tokens JWT ou des clés API.
+   - Ajout d'un middleware de limitation de débit (Rate Limiting) avec Flask-Limiter.
+3. **Complétion du CRUD** :
+   - Ajout de la route `PUT /tasks/<int:id>` pour modifier le titre ou l'état d'achèvement.
+   - Ajout de la route `DELETE /tasks/<int:id>` pour supprimer une tâche.
+4. **Observabilité** :
+   - Intégration de logs structurés (JSON format) pour faciliter le débogage sur Google Cloud Logging.
+   - Exposition de métriques de performance.
+
