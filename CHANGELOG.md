@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1](https://github.com/Teito33/todo-api-convert-buils/compare/v1.1.0...v1.1.1) (2026-07-08)
+
+
+### Bug Fixes
+
+* exclude unreachable __main__ block from coverage and update badg… ([e8f0486](https://github.com/Teito33/todo-api-convert-buils/commit/e8f048635efc61d071cbebf41fa77b837802d414))
+* exclude unreachable __main__ block from coverage and update badge to 100% ([fdd7fb1](https://github.com/Teito33/todo-api-convert-buils/commit/fdd7fb1072f73fbc9943541c0b467f542744757c))
+
 ## [1.1.0](https://github.com/Teito33/todo-api-convert-buils/compare/v1.0.0...v1.1.0) (2026-07-08)
 
 
