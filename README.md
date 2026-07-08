@@ -1,7 +1,7 @@
 # 📝 Todo API
 
 [![CI Status](https://github.com/Teito33/todo-api-convert-buils/actions/workflows/ci.yml/badge.svg)](https://github.com/Teito33/todo-api-convert-buils/actions/workflows/ci.yml)
-![Coverage](https://img.shields.io/badge/Coverage-93%25-success)
+![Coverage](https://img.shields.io/badge/Coverage-100%25-success)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
