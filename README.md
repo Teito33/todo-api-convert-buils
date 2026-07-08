@@ -1,6 +1,6 @@
 # 📝 Todo API
 
-[![CI Status](https://github.com/Teito33/Atelier-final/actions/workflows/ci.yml/badge.svg)](https://github.com/Teito33/Atelier-final/actions/workflows/ci.yml)
+[![CI Status](https://github.com/Teito33/todo-api-convert-buils/actions/workflows/ci.yml/badge.svg)](https://github.com/Teito33/todo-api-convert-buils/actions/workflows/ci.yml)
 ![Coverage](https://img.shields.io/badge/Coverage-93%25-success)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -25,8 +25,8 @@ Une API REST simple et robuste pour la gestion de tâches (Todos), construite av
 
 1. **Cloner le projet :**
    ```bash
-   git clone https://github.com/Teito33/Atelier-final.git
-   cd Atelier-final
+   git clone https://github.com/Teito33/todo-api-convert-buils.git
+   cd todo-api-convert-buils
    ```
 
 2. **Créer et activer un environnement virtuel :**
@@ -68,6 +68,39 @@ ruff check src/ tests/
 bandit -r src/
 pip-audit -r requirements.txt
 ```
+
+---
+
+
+## 🐳 Docker
+
+### Lancer avec Docker Compose (recommandé pour le dev local)
+```bash
+docker compose up --build
+```
+L'API sera disponible sur [http://localhost:8080](http://localhost:8080).
+
+### Construire et lancer l'image manuellement
+```bash
+docker build -t todo-api .
+docker run -p 8080:8080 todo-api
+```
+
+---
+
+## ☁️ Déploiement (Cloud Run)
+
+L'API est déployée sur Google Cloud Run, sur le projet GCP partagé `atelier-final-2026`.
+
+- **Registre d'images :** Artifact Registry (`todo-repo-convert-buils`)
+- **Service :** `todo-api-convert-buils` (région `europe-west1`)
+- **Déploiement manuel :**
+  ```bash
+  gcloud run deploy todo-api-convert-buils \
+    --image europe-west1-docker.pkg.dev/atelier-final-2026/todo-repo-convert-buils/todo-api:vX.Y.Z \
+    --region europe-west1 --allow-unauthenticated
+  ```
+- **Déploiement continu :** un workflow GitHub Actions (`.github/workflows/cd.yml`) build, publie l'image et déploie automatiquement à chaque push sur `main`. Il utilise Workload Identity Federation (pas de clé statique). Sur le projet GCP partagé de ce cours, la finalisation du pool WIF nécessite des droits IAM que les étudiants n'ont pas — le pipeline est donc fonctionnellement correct mais non exécutable en l'état sur cet environnement pédagogique (validé avec le formateur).
 
 ---
 
