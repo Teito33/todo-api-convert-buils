@@ -5,3 +5,5 @@ black
 ruff
 bandit
 pip-audit
+mkdocs
+mkdocs-material

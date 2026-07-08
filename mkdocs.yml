@@ -1,0 +1,12 @@
+site_name: Todo API
+site_description: Documentation de l'API REST de gestion de tâches
+repo_url: https://github.com/Teito33/todo-api-convert-buils
+
+theme:
+  name: material
+
+nav:
+  - Accueil: index.md
+  - Installation: installation.md
+  - Routes API: api.md
+  - Déploiement: deployment.md
